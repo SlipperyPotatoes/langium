@@ -5,7 +5,8 @@
  ******************************************************************************/
 
 import type { Ignore } from 'ignore';
-import ignore from 'ignore';
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const ignore: (options?: { ignorecase?: boolean }) => Ignore = require('ignore');
 import type { ConfigurationProvider, FileSystemNode, WorkspaceFolder } from 'langium';
 import { Cancellation, DefaultWorkspaceManager, URI, UriUtils } from 'langium';
 import type { LangiumSharedServices } from 'langium/lsp';

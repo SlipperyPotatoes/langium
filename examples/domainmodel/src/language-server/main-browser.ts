@@ -11,8 +11,8 @@ import { BrowserMessageReader, BrowserMessageWriter, createConnection, Notificat
 import { createDomainModelServices } from './domain-model-module.js';
 
 /* browser specific setup code */
-const messageReader = new BrowserMessageReader(self);
-const messageWriter = new BrowserMessageWriter(self);
+const messageReader = new BrowserMessageReader(self as unknown as DedicatedWorkerGlobalScope);
+const messageWriter = new BrowserMessageWriter(self as unknown as DedicatedWorkerGlobalScope);
 
 const connection = createConnection(messageReader, messageWriter);
 

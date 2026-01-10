@@ -13,8 +13,8 @@ import { interpretEvaluations } from './arithmetics-evaluator.js';
 import type { Module } from './generated/ast.js';
 
 /* browser specific setup code */
-const messageReader = new BrowserMessageReader(self);
-const messageWriter = new BrowserMessageWriter(self);
+const messageReader = new BrowserMessageReader(self as unknown as DedicatedWorkerGlobalScope);
+const messageWriter = new BrowserMessageWriter(self as unknown as DedicatedWorkerGlobalScope);
 
 const connection = createConnection(messageReader, messageWriter);
 
@@ -33,21 +33,23 @@ shared.workspace.DocumentBuilder.onBuildPhase(DocumentState.Validated, documents
         const json = [];
         const module = document.parseResult.value as Module;
         // create a json object with the all evaluations
-        if(document.diagnostics === undefined  || document.diagnostics.filter((i) => i.severity === 1).length === 0) {
+        if (document.diagnostics === undefined || document.diagnostics.filter((i) => i.severity === 1).length === 0) {
             for (const [evaluation, value] of interpretEvaluations(module)) {
                 const cstNode = evaluation.expression.$cstNode;
                 if (cstNode) {
-                    json.push({range: evaluation.expression.$cstNode?.range, text: evaluation.expression.$cstNode?.text, value: value});
+                    json.push({ range: evaluation.expression.$cstNode?.range, text: evaluation.expression.$cstNode?.text, value: value });
                 }
             }
         }
 
         // add the evaluations to the ast object
-        (module as unknown as { $evaluations: Array<{
-            range: Range | undefined;
-            text: string | undefined;
-            value: number;
-        }> }).$evaluations = json;
+        (module as unknown as {
+            $evaluations: Array<{
+                range: Range | undefined;
+                text: string | undefined;
+                value: number;
+            }>
+        }).$evaluations = json;
         connection.sendNotification(documentChangeNotification, {
             uri: document.uri.toString(),
             content: jsonSerializer.serialize(module, { sourceText: true, textRegions: true }),
