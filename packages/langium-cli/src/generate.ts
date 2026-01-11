@@ -205,9 +205,16 @@ function embedReferencedGrammar(grammar: Grammar, map: Map<Grammar, GrammarEleme
     // Track which grammar provides each overriden rule
     const overrideRuleProviders = collectOverrideRuleProviders(grammar, allImportedGrammars);
 
-    const grammarCopy: Grammar = { // create a new copy of the input grammar in order to keep it unchanged; but ...
-        ...grammar, // ... this produces changes in the copied grammar, since its arrays for types, rules, and so on are reused and filled with more entries below ...
-        // ... but leads to no issues here, since the given grammar is not used elsewhere and only the elements from the 'map' are copied (not the current content of the grammar)
+    const grammarCopy: Grammar = {
+        ...grammar,
+        // CRITICAL: Create fresh arrays instead of reusing grammar's arrays.
+        // The original arrays get mutated during embedding, caused by overrides 
+        // replacing the base rules. Since the same grammar objects are reused 
+        // across multiple embedReferencedGrammar calls, the original grammar's 
+        // rules/types/interfaces would contain rules from previous embedding passes.
+        rules: [...grammar.rules],
+        types: [...grammar.types],
+        interfaces: [...grammar.interfaces],
         imports: [], // remove all imports, as their contents are now available in the grammar
     };
     for (const importedGrammar of allImportedGrammars) {
@@ -217,7 +224,7 @@ function embedReferencedGrammar(grammar: Grammar, map: Map<Grammar, GrammarEleme
             // (another grammar closer to entry has an override or the rule)
             if (GrammarAST.isParserRule(element)) {
                 const provider = overrideRuleProviders.get(element.name);
-                
+
                 // Rule was overriden
                 if (provider) {
                     // Skip if this grammar is not the provider
