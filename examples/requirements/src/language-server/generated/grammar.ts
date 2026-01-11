@@ -62,6 +62,7 @@ export const RequirementsGrammar = (): Grammar => loadedRequirementsGrammar ?? (
         ]
       },
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -106,6 +107,7 @@ export const RequirementsGrammar = (): Grammar => loadedRequirementsGrammar ?? (
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -196,6 +198,7 @@ export const RequirementsGrammar = (): Grammar => loadedRequirementsGrammar ?? (
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -228,6 +231,7 @@ export const RequirementsGrammar = (): Grammar => loadedRequirementsGrammar ?? (
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -348,6 +352,7 @@ export const TestsGrammar = (): Grammar => loadedTestsGrammar ?? (loadedTestsGra
         ]
       },
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -506,6 +511,7 @@ export const TestsGrammar = (): Grammar => loadedTestsGrammar ?? (loadedTestsGra
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -557,6 +563,7 @@ export const TestsGrammar = (): Grammar => loadedTestsGrammar ?? (loadedTestsGra
         ]
       },
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -601,6 +608,7 @@ export const TestsGrammar = (): Grammar => loadedTestsGrammar ?? (loadedTestsGra
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -691,6 +699,7 @@ export const TestsGrammar = (): Grammar => loadedTestsGrammar ?? (loadedTestsGra
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -723,6 +732,7 @@ export const TestsGrammar = (): Grammar => loadedTestsGrammar ?? (loadedTestsGra
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {

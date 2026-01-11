@@ -59,6 +59,7 @@ export function registerValidationChecks(services: LangiumGrammarServices): void
             validator.checkEmptyParserRule,
             validator.checkParserRuleReservedName,
             validator.checkOperatorMultiplicitiesForMultiAssignments,
+            validator.checkOverrideRule,
         ],
         InfixRule: [
             validator.checkInfixRuleDataType,
@@ -85,6 +86,7 @@ export function registerValidationChecks(services: LangiumGrammarServices): void
             validator.checkGrammarForUnusedRules,
             validator.checkGrammarTypeInfer,
             validator.checkClashingTerminalNames,
+            validator.checkAmbiguousOverrides,
         ],
         GrammarImport: validator.checkPackageImport,
         CharacterRange: validator.checkInvalidCharacterRange,
@@ -235,8 +237,14 @@ export class LangiumGrammarValidator {
             extractor(resolvedGrammar).forEach(e => imported.add(e.name));
         }
         for (const name of map.keys()) {
-            if (imported.has(name)) {
-                const types = map.get(name);
+            // If the local rule is an override, it's allowed to shadow an imported rule
+            const types = map.get(name);
+            const isOverride = types.some(e => {
+                const isRule = ast.isParserRule(e);
+                return isRule && (e as ast.ParserRule).override;
+            });
+
+            if (imported.has(name) && !isOverride) {
                 types.forEach(e => {
                     accept('error', `A ${uniqueObjName} with the name '${e.name}' already exists in an imported grammar.`, { node: e, property: 'name' });
                 });
@@ -247,7 +255,7 @@ export class LangiumGrammarValidator {
     // ensures for the set of transitively imported grammars that all their resulting types have names which are different compared to the given input grammar name
     checkUniqueTypeAndGrammarNames(inputGrammar: ast.Grammar, accept: ValidationAcceptor): void {
         // Collect all relevant grammars. Grammars without name are ignored.
-        const allGrammars = [ inputGrammar, ...resolveTransitiveImports(this.documents, inputGrammar) ].filter(g => g.name);
+        const allGrammars = [inputGrammar, ...resolveTransitiveImports(this.documents, inputGrammar)].filter(g => g.name);
 
         // Try to find types which are declared in or inferred by the current grammar and all its transitively imported grammars, which have the same name as one of the grammars.
         //  Reuse precomputed types in order not to `streamAllContents` of all grammars to improve performance.
@@ -376,7 +384,13 @@ export class LangiumGrammarValidator {
             for (const innerRule of innerRules) {
                 const innerName = innerRule.name;
                 if (outerName === innerName) {
-                    duplicates.add(innerRule.name);
+                    // Checks if both rules aren't overrides, thus leading to a duplicate
+                    const isOuterOverride = ast.isParserRule(outerRule) && outerRule.override;
+                    const isInnerOverride = ast.isParserRule(innerRule) && innerRule.override;
+
+                    if (!isOuterOverride && !isInnerOverride) {
+                        duplicates.add(innerRule.name);
+                    }
                 }
             }
         }
@@ -568,6 +582,87 @@ export class LangiumGrammarValidator {
         };
         if (!consumesAnything(parserRule.definition)) {
             accept('warning', 'This parser rule potentially consumes no input.', { node: parserRule, property: 'name', code: IssueCodes.ParsingRuleEmpty });
+        }
+    }
+
+    checkOverrideRule(parserRule: ast.ParserRule, accept: ValidationAcceptor): void {
+        if (!parserRule.override) {
+            return;
+        }
+        const grammar = getContainerOfType(parserRule, ast.isGrammar);
+        if (!grammar) {
+            return;
+        }
+        const importedGrammars = resolveTransitiveImports(this.documents, grammar);
+        let found = false;
+        for (const imported of importedGrammars) {
+            const rule = imported.rules.find(r => r.name === parserRule.name && ast.isParserRule(r));
+            if (rule) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            accept('error', `The rule '${parserRule.name}' is marked as override but does not override any rule from imported grammars.`, { node: parserRule, property: 'name' });
+        }
+    }
+
+    checkAmbiguousOverrides(grammar: ast.Grammar, accept: ValidationAcceptor): void {
+        const importedGrammars = resolveTransitiveImports(this.documents, grammar);
+        // Collect all exported rules from imports
+        const ruleMap = new MultiMap<string, ast.AbstractRule>();
+        const ruleToGrammar = new Map<ast.AbstractRule, ast.Grammar>();
+
+        for (const imported of importedGrammars) {
+            for (const rule of imported.rules) {
+                if (ast.isParserRule(rule)) {
+                    ruleMap.add(rule.name, rule);
+                    ruleToGrammar.set(rule, imported);
+                }
+            }
+        }
+
+        for (const [name, rules] of ruleMap.entriesGroupedByKey()) {
+            // Check if local grammar overrides this, if so, no ambiguity for the consumer of *this* grammar
+            const localRule = grammar.rules.find(r => r.name === name);
+            if (localRule) {
+                continue;
+            }
+
+            const overrides = rules.filter(r => ast.isParserRule(r) && r.override);
+            const baseRules = rules.filter(r => ast.isParserRule(r) && !r.override);
+
+            if (overrides.length > 1) {
+                // Ambiguous overrides exist.
+                // If there are also base rules:
+                // Case 1: Multiple base rules -> handled by checkUniqueImportedRules (Error)
+                // Case 2: 1 Base rule + N Overrides -> Ambiguous override warning
+                // Case 3: 0 Base rules + N Overrides -> Ambiguous override warning (e.g. imports of imports)
+
+                if (baseRules.length > 1) {
+                    continue; // Already reported as error
+                }
+
+
+                let winner: ast.AbstractRule | undefined;
+                // Since we iterate importedGrammars to fill ruleMap, we can just find which rule belongs to the first grammar in importedGrammars that has the rule.
+                for (const g of importedGrammars) {
+                    const r = g.rules.find(r => r.name === name && ast.isParserRule(r) && r.override);
+                    if (r) {
+                        winner = r;
+                        break;
+                    }
+                }
+
+                if (winner) {
+                    const winningGrammar = ruleToGrammar.get(winner)!;
+                    accept('warning', `Rule '${name}' has multiple overrides from imported grammars. Using the override from '${winningGrammar.name ?? UriUtils.basename(winningGrammar.$document!.uri)}'.`, {
+                        node: grammar,
+                        property: 'name', // Or just report on the grammar node itself
+                        keyword: 'grammar'
+                    });
+                }
+            }
         }
     }
 

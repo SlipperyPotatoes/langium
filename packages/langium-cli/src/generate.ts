@@ -164,6 +164,33 @@ function mapGrammarElements(grammars: Grammar[], grammarServices: LangiumGrammar
 }
 
 /**
+ * Collects which grammars provide a rule (given it has been overridden).
+ * Returns a map of ruleName -> grammar that provides it.
+ * Tries to match overriddes within the grammar, then in the order of imports.
+ */
+function collectOverrideRuleProviders(grammar: Grammar, importedGrammars: Grammar[]): Map<string, Grammar> {
+    const providers = new Map<string, Grammar>();
+    const allGrammars = [grammar, ...importedGrammars];
+
+    for (const g of allGrammars) {
+        for (const rule of g.rules) {
+            if (!GrammarAST.isParserRule(rule)) {
+                continue;
+            }
+            if (!rule.override) {
+                continue;
+            }
+            if (providers.has(rule.name)) {
+                continue; // Skip if already provided
+            }
+            providers.set(rule.name, g);
+        }
+    }
+
+    return providers;
+}
+
+/**
  * Embedds all imported grammars into the given grammar.
  * @param grammar entry grammar, which is changed in-place!
  * @param map map with all elements from imported grammars, only these elements are copied into the embedded grammar
@@ -174,6 +201,10 @@ function embedReferencedGrammar(grammar: Grammar, map: Map<Grammar, GrammarEleme
     const allImportedGrammars = resolveTransitiveImports(grammarServices.shared.workspace.LangiumDocuments, grammar);
     const linker = grammarServices.references.Linker;
     const buildReference = linker.buildReference.bind(linker);
+
+    // Track which grammar provides each overriden rule
+    const overrideRuleProviders = collectOverrideRuleProviders(grammar, allImportedGrammars);
+
     const grammarCopy: Grammar = { // create a new copy of the input grammar in order to keep it unchanged; but ...
         ...grammar, // ... this produces changes in the copied grammar, since its arrays for types, rules, and so on are reused and filled with more entries below ...
         // ... but leads to no issues here, since the given grammar is not used elsewhere and only the elements from the 'map' are copied (not the current content of the grammar)
@@ -182,6 +213,20 @@ function embedReferencedGrammar(grammar: Grammar, map: Map<Grammar, GrammarEleme
     for (const importedGrammar of allImportedGrammars) {
         const grammarElements = map.get(importedGrammar) ?? [];
         for (const element of grammarElements) {
+            // Skip rules if this grammar is not the designated provider
+            // (another grammar closer to entry has an override or the rule)
+            if (GrammarAST.isParserRule(element)) {
+                const provider = overrideRuleProviders.get(element.name);
+                
+                // Rule was overriden
+                if (provider) {
+                    // Skip if this grammar is not the provider
+                    if (provider !== importedGrammar) {
+                        continue;
+                    }
+                }
+            }
+
             const copy = AstUtils.copyAstNode(element, buildReference); // deeply copies all properties (ignores all $xxx-properties, except $type)
             // Deactivate copied entry rule
             if (GrammarAST.isParserRule(copy)) {

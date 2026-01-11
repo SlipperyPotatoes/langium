@@ -30,6 +30,7 @@ export const DomainModelGrammar = (): Grammar => loadedDomainModelGrammar ?? (lo
         "cardinality": "*"
       },
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -56,6 +57,7 @@ export const DomainModelGrammar = (): Grammar => loadedDomainModelGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -105,6 +107,7 @@ export const DomainModelGrammar = (): Grammar => loadedDomainModelGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -131,6 +134,7 @@ export const DomainModelGrammar = (): Grammar => loadedDomainModelGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -159,6 +163,7 @@ export const DomainModelGrammar = (): Grammar => loadedDomainModelGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -238,6 +243,7 @@ export const DomainModelGrammar = (): Grammar => loadedDomainModelGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -296,6 +302,7 @@ export const DomainModelGrammar = (): Grammar => loadedDomainModelGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -333,6 +340,7 @@ export const DomainModelGrammar = (): Grammar => loadedDomainModelGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {

@@ -118,6 +118,7 @@ export const StatemachineModelGrammar = (): Grammar => loadedStatemachineModelGr
         ]
       },
       "fragment": false,
+      "override": false,
       "parameters": [],
       "$comment": "/** A textual representation of a state machine */"
     },
@@ -138,6 +139,7 @@ export const StatemachineModelGrammar = (): Grammar => loadedStatemachineModelGr
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": [],
       "$comment": "/** An event is the trigger for a transition */"
     },
@@ -158,6 +160,7 @@ export const StatemachineModelGrammar = (): Grammar => loadedStatemachineModelGr
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -236,6 +239,7 @@ export const StatemachineModelGrammar = (): Grammar => loadedStatemachineModelGr
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": [],
       "$comment": "/** A description of the status of a system */"
     },
@@ -282,6 +286,7 @@ export const StatemachineModelGrammar = (): Grammar => loadedStatemachineModelGr
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": [],
       "$comment": "/** A change from one state to another */"
     },

@@ -108,6 +108,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
         ]
       },
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -225,6 +226,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -305,6 +307,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -348,6 +351,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -370,6 +374,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -392,6 +397,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -420,6 +426,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -483,6 +490,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -500,6 +508,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -558,6 +567,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -602,6 +612,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -661,6 +672,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -756,6 +768,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -789,6 +802,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -841,6 +855,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -877,6 +892,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -913,6 +929,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -943,6 +960,15 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
                 "terminal": {
                   "$type": "Keyword",
                   "value": "fragment"
+                }
+              },
+              {
+                "$type": "Assignment",
+                "feature": "override",
+                "operator": "?=",
+                "terminal": {
+                  "$type": "Keyword",
+                  "value": "override"
                 }
               }
             ],
@@ -1052,6 +1078,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1187,6 +1214,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1236,6 +1264,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1307,6 +1336,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1328,6 +1358,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1398,7 +1429,8 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
         ]
       },
       "entry": false,
-      "fragment": false
+      "fragment": false,
+      "override": false
     },
     {
       "$type": "ParserRule",
@@ -1476,6 +1508,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
         ]
       },
       "entry": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1498,6 +1531,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1556,6 +1590,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1622,6 +1657,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1680,6 +1716,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1729,6 +1766,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1758,6 +1796,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1815,6 +1854,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1934,6 +1974,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -1998,6 +2039,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2023,6 +2065,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2045,6 +2088,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2128,6 +2172,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2190,6 +2235,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2242,6 +2288,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2294,6 +2341,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2343,6 +2391,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2379,6 +2428,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2409,6 +2459,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2439,6 +2490,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2484,6 +2536,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2585,6 +2638,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2671,6 +2725,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2714,6 +2769,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2744,6 +2800,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2802,6 +2859,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2897,6 +2955,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2926,6 +2985,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -2956,6 +3016,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3009,6 +3070,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3043,6 +3105,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3162,6 +3225,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3214,6 +3278,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3263,6 +3328,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3308,6 +3374,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3372,6 +3439,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3434,6 +3502,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3475,6 +3544,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3512,6 +3582,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3549,6 +3620,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3582,6 +3654,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3607,6 +3680,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3662,6 +3736,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -3729,6 +3804,10 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
           },
           {
             "$type": "Keyword",
+            "value": "override"
+          },
+          {
+            "$type": "Keyword",
             "value": "returns"
           },
           {
@@ -3773,6 +3852,7 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -4863,6 +4943,15 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
         },
         {
           "$type": "TypeAttribute",
+          "name": "override",
+          "type": {
+            "$type": "SimpleType",
+            "primitiveType": "boolean"
+          },
+          "isOptional": false
+        },
+        {
+          "$type": "TypeAttribute",
           "name": "parameters",
           "type": {
             "$type": "ArrayType",
@@ -5613,6 +5702,10 @@ export const LangiumGrammarGrammar = (): Grammar => loadedLangiumGrammarGrammar 
           {
             "$type": "SimpleType",
             "stringType": "on"
+          },
+          {
+            "$type": "SimpleType",
+            "stringType": "override"
           },
           {
             "$type": "SimpleType",

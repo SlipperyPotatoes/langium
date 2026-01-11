@@ -35,6 +35,7 @@ describe('Langium completion provider', () => {
                 'import',
                 'entry',
                 'fragment',
+                'override',
                 'hidden',
                 'terminal',
                 'infix',

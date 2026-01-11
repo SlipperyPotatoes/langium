@@ -66,7 +66,7 @@ GrammarImport returns GrammarImport:
     'import' path=STRING ';'?;
 
 ParserRule returns ParserRule:
-    (entry?='entry' | fragment?='fragment')?
+    (entry?='entry' | fragment?='fragment' | override?='override')?
     RuleNameAndParams
     ('returns' (returnType=[AbstractType:ID] | dataType=PrimitiveType) | inferredType=InferredType<false>)? ':'
     definition=Alternatives ';';
@@ -227,7 +227,7 @@ CharacterRange returns TerminalElement:
     {CharacterRange} left=Keyword ('..' right=Keyword)?;
 
 FeatureName returns string:
-    'infix' | 'on' | 'right' | 'left' | 'assoc' | 'current' | 'entry' | 'extends' | 'false' | 'fragment' | 'grammar' | 'hidden' | 'import' | 'interface' | 'returns' | 'terminal' | 'true' | 'type' | 'infer' | 'infers' | 'with' | PrimitiveType | ID;
+    'infix' | 'on' | 'right' | 'left' | 'assoc' | 'current' | 'entry' | 'extends' | 'false' | 'fragment' | 'grammar' | 'hidden' | 'import' | 'interface' | 'override' | 'returns' | 'terminal' | 'true' | 'type' | 'infer' | 'infers' | 'with' | PrimitiveType | ID;
 
 terminal ID: /\^?[_a-zA-Z][\w_]*/;
 terminal STRING: /"(\\.|[^"\\])*"|'(\\.|[^'\\])*'/;

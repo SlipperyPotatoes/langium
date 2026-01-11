@@ -548,8 +548,17 @@ function findTypes(terminal: AbstractElement, types: TypeCollection): void {
         types.types.add(`'${terminal.value}'`);
     } else if (isRuleCall(terminal) && terminal.rule.ref) {
         types.types.add(getRuleTypeName(terminal.rule.ref));
-    } else if (isCrossReference(terminal) && terminal.type.ref) {
-        const refTypeName = getTypeNameWithoutError(terminal.type.ref);
+    } else if (isCrossReference(terminal)) {
+        let refTypeName: string | undefined;
+        if (terminal.type.ref) {
+            refTypeName = getTypeNameWithoutError(terminal.type.ref);
+        }
+        if (!refTypeName) {
+            // Fallback: If linking failed (e.g. due to override ambiguity), use the textual name
+            // This ensures the generated AST has a valid type reference even if the grammar editor shows an error
+            refTypeName = terminal.type.$refText;
+        }
+
         if (refTypeName) {
             types.types.add(refTypeName);
         }

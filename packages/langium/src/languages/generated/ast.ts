@@ -64,6 +64,7 @@ export type LangiumGrammarKeywordNames =
     | "left"
     | "number"
     | "on"
+    | "override"
     | "returns"
     | "right"
     | "string"
@@ -322,7 +323,7 @@ export function isEndOfFile(item: unknown): item is EndOfFile {
     return reflection.isInstance(item, EndOfFile.$type);
 }
 
-export type FeatureName = 'assoc' | 'current' | 'entry' | 'extends' | 'false' | 'fragment' | 'grammar' | 'hidden' | 'import' | 'infer' | 'infers' | 'infix' | 'interface' | 'left' | 'on' | 'returns' | 'right' | 'terminal' | 'true' | 'type' | 'with' | PrimitiveType | string;
+export type FeatureName = 'assoc' | 'current' | 'entry' | 'extends' | 'false' | 'fragment' | 'grammar' | 'hidden' | 'import' | 'infer' | 'infers' | 'infix' | 'interface' | 'left' | 'on' | 'override' | 'returns' | 'right' | 'terminal' | 'true' | 'type' | 'with' | PrimitiveType | string;
 
 export interface Grammar extends langium.AstNode {
     readonly $type: 'Grammar';
@@ -598,6 +599,7 @@ export interface ParserRule extends langium.AstNode {
     fragment: boolean;
     inferredType?: InferredType;
     name: string;
+    override: boolean;
     parameters: Array<Parameter>;
     returnType?: langium.Reference<AbstractType>;
 }
@@ -610,6 +612,7 @@ export const ParserRule = {
     fragment: 'fragment',
     inferredType: 'inferredType',
     name: 'name',
+    override: 'override',
     parameters: 'parameters',
     returnType: 'returnType'
 } as const;
@@ -1433,6 +1436,10 @@ export class LangiumGrammarAstReflection extends langium.AbstractAstReflection {
                 },
                 name: {
                     name: ParserRule.name
+                },
+                override: {
+                    name: ParserRule.override,
+                    defaultValue: false
                 },
                 parameters: {
                     name: ParserRule.parameters,

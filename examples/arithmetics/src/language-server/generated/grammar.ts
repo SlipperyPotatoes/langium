@@ -51,6 +51,7 @@ export const ArithmeticsGrammar = (): Grammar => loadedArithmeticsGrammar ?? (lo
         ]
       },
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -77,6 +78,7 @@ export const ArithmeticsGrammar = (): Grammar => loadedArithmeticsGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -173,6 +175,7 @@ export const ArithmeticsGrammar = (): Grammar => loadedArithmeticsGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -192,6 +195,7 @@ export const ArithmeticsGrammar = (): Grammar => loadedArithmeticsGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -220,6 +224,7 @@ export const ArithmeticsGrammar = (): Grammar => loadedArithmeticsGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -234,6 +239,7 @@ export const ArithmeticsGrammar = (): Grammar => loadedArithmeticsGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {
@@ -428,6 +434,7 @@ export const ArithmeticsGrammar = (): Grammar => loadedArithmeticsGrammar ?? (lo
       },
       "entry": false,
       "fragment": false,
+      "override": false,
       "parameters": []
     },
     {

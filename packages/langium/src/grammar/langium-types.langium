@@ -14,7 +14,7 @@ type Associativity = "left" | "right";
 
 type Condition = BooleanLiteral | Conjunction | Disjunction | Negation | ParameterReference;
 
-type FeatureName = "assoc" | "current" | "entry" | "extends" | "false" | "fragment" | "grammar" | "hidden" | "import" | "infer" | "infers" | "infix" | "interface" | "left" | "on" | "returns" | "right" | "terminal" | "true" | "type" | "with" | PrimitiveType | string;
+type FeatureName = "assoc" | "current" | "entry" | "extends" | "false" | "fragment" | "grammar" | "hidden" | "import" | "infer" | "infers" | "infix" | "interface" | "left" | "on" | "override" | "returns" | "right" | "terminal" | "true" | "type" | "with" | PrimitiveType | string;
 
 type PrimitiveType = "Date" | "bigint" | "boolean" | "number" | "string";
 
@@ -167,6 +167,7 @@ interface ParserRule {
     fragment: boolean;
     inferredType?: InferredType;
     name: string;
+    override: boolean;
     parameters: Parameter[];
     returnType?: @AbstractType;
 }

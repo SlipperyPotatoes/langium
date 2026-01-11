@@ -49,8 +49,21 @@ export function createParser<T extends BaseParser>(grammar: Grammar, parser: T, 
 
 function buildRules(parserContext: ParserContext, grammar: Grammar): void {
     const reachable = getAllReachableRules(grammar, false);
+
+    const rulesByName = new Map<string, ParserRule>();
     const parserRules = stream(grammar.rules).filter(isParserRule).filter(rule => reachable.has(rule));
+
     for (const rule of parserRules) {
+        const existing = rulesByName.get(rule.name);
+        // If the rule is not yet registered, register it.
+        // If the current rule is an override AND the existing one is NOT an override, replace it.
+        // This ensures (1) Overrides replace Bases, and (2) First Override wins (if multiple exist).
+        if (!existing || (rule.override && !existing.override)) {
+            rulesByName.set(rule.name, rule);
+        }
+    }
+
+    for (const rule of rulesByName.values()) {
         const ctx: RuleContext = {
             ...parserContext,
             consume: 1,
@@ -152,7 +165,7 @@ function buildElement(ctx: RuleContext, element: AbstractElement, ignoreGuard = 
         method = buildUnorderedGroup(ctx, element);
     } else if (isGroup(element)) {
         method = buildGroup(ctx, element);
-    } else if(isEndOfFile(element)) {
+    } else if (isEndOfFile(element)) {
         const idx = ctx.consume++;
         method = () => ctx.parser.consume(idx, EOF, element);
     } else {
